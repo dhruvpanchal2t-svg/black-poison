@@ -142,7 +142,7 @@ export default function Testimonials() {
                 style={{ borderRadius: "12px", padding: "clamp(32px, 5vw, 56px)", position: "relative", border: "1px solid rgba(230,57,70,0.15)", overflow: "hidden" }}
               >
                 {/* Quote mark */}
-                <div aria-hidden style={{ position: "absolute", top: "24px", right: "32px", fontFamily: "Georgia, serif", fontSize: "120px", lineHeight: 1, color: "rgba(230,57,70,0.08)", pointerEvents: "none" }}>"</div>
+                <div aria-hidden style={{ position: "absolute", top: "24px", right: "32px", fontFamily: "Georgia, serif", fontSize: "120px", lineHeight: 1, color: "rgba(230,57,70,0.08)", pointerEvents: "none" }}>&quot;</div>
 
                 {/* Stars */}
                 <div style={{ marginBottom: "24px" }}>

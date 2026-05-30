@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, Variants } from "framer-motion";
 
 const tattooStyles = [
   "Realism", "Anime", "Minimal", "Geometric",
@@ -66,7 +66,7 @@ export default function BookingForm() {
     window.open(`https://wa.me/91XXXXXXXXXX?text=${msg}`, "_blank");
   };
 
-  const slideVariants = {
+  const slideVariants: Variants = {
     enter: { opacity: 0, x: 30 },
     center: { opacity: 1, x: 0 },
     exit: { opacity: 0, x: -30 },

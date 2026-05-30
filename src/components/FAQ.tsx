@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, Variants } from "framer-motion";
 
 const faqs = [
   {
@@ -41,12 +41,12 @@ const faqs = [
   },
 ];
 
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.08 } },
 };
 
-const itemVariants = {
+const itemVariants: Variants = {
   hidden: { opacity: 0, y: 24, filter: "blur(4px)" },
   visible: {
     opacity: 1,
@@ -139,7 +139,7 @@ export default function FAQ() {
               }}
             >
               ANY QUESTIONS<br />
-              <span style={{ color: "#E63946" }}>WE'VE GOT</span><br />
+              <span style={{ color: "#E63946" }}>WE&apos;VE GOT</span><br />
               ANSWERS.
             </h3>
 
@@ -151,7 +151,7 @@ export default function FAQ() {
                 marginBottom: "32px",
               }}
             >
-              Can't find what you're looking for? Reach out directly and we'll
+              Can&apos;t find what you&apos;re looking for? Reach out directly and we&apos;ll
               respond within a few hours.
             </p>
 
