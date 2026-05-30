@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 
 const tattooStyles = [
@@ -47,6 +48,7 @@ export default function BookingForm() {
   });
 
   const progress = (step / STEPS.length) * 100;
+  const router = useRouter();
 
   const canProceed = () => {
     switch (step) {
@@ -62,8 +64,32 @@ export default function BookingForm() {
   };
 
   const handleSubmit = () => {
+
     const msg = `Hi! I'd like to book a tattoo consultation.%0A%0A*Style:* ${formData.style}%0A*Placement:* ${formData.placement}%0A*Size:* ${formData.size}%0A*Budget:* ${formData.budget}%0A*Preferred Date:* ${formData.date}%0A*Name:* ${formData.name}%0A*Phone:* ${formData.phone}%0A${formData.email ? `*Email:* ${formData.email}%0A` : ""}${formData.notes ? `*Notes:* ${formData.notes}` : ""}`;
-    window.open(`https://wa.me/91XXXXXXXXXX?text=${msg}`, "_blank");
+
+    try {
+      // store submission in sessionStorage for the thank-you page to read
+      if (typeof window !== "undefined" && window.sessionStorage) {
+        window.sessionStorage.setItem("bookingSubmission", JSON.stringify(formData));
+      }
+    } catch {
+      // ignore storage errors
+    }
+
+    // open whatsapp in a new tab (optional) and navigate to thank-you page
+    try {
+      window.open(`https://wa.me/91XXXXXXXXXX?text=${msg}`, "_blank");
+    } catch {
+      // ignore
+    }
+
+    // navigate to thank-you page
+    try {
+      router.push("/thank-you");
+    } catch {
+      // fallback: set location
+      window.location.href = "/thank-you";
+    }
   };
 
   const slideVariants: Variants = {
