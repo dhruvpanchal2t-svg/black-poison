@@ -117,8 +117,6 @@ export default function BookingForm() {
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
           style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 1.4fr",
             gap: "2px",
             borderRadius: "8px",
             overflow: "hidden",
@@ -429,8 +427,8 @@ export default function BookingForm() {
 
       {/* Responsive CSS */}
       <style>{`
-        .booking-grid { grid-template-columns: 1fr 1.4fr; }
-        @media (max-width: 900px) { .booking-grid { grid-template-columns: 1fr; } }
+        .booking-grid { grid-template-columns: 1fr; display: grid; }
+        @media (min-width: 901px) { .booking-grid { grid-template-columns: 1fr 1.4fr; } }
       `}</style>
     </section>
   );

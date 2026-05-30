@@ -160,8 +160,6 @@ export default function TattooStyles() {
           whileInView="visible"
           viewport={{ once: true, margin: "-60px" }}
           style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(4, 1fr)",
             gap: "12px",
           }}
           className="tattoo-grid"
@@ -398,20 +396,10 @@ export default function TattooStyles() {
 
       {/* Responsive grid CSS */}
       <style>{`
-        .tattoo-grid {
-          grid-template-columns: repeat(4, 1fr);
-        }
-        @media (max-width: 1024px) {
-          .tattoo-grid {
-            grid-template-columns: repeat(2, 1fr);
-          }
-        }
-        @media (max-width: 640px) {
-          .tattoo-grid {
-            grid-template-columns: 1fr;
-            gap: 10px;
-          }
-        }
+        .tattoo-grid { display: grid; grid-template-columns: 1fr; }
+        @media (min-width: 641px) { .tattoo-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1025px) { .tattoo-grid { grid-template-columns: repeat(4, 1fr); } }
+        @media (max-width: 640px) { .tattoo-grid { gap: 10px; } }
       `}</style>
     </section>
   );

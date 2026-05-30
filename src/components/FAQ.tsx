@@ -96,8 +96,6 @@ export default function FAQ() {
         {/* ── Two-column layout ── */}
         <div
           style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 1.8fr",
             gap: "clamp(40px, 5vw, 80px)",
             alignItems: "start",
             maxWidth: "1100px",
@@ -381,11 +379,11 @@ export default function FAQ() {
 
       {/* Responsive collapse to single col on mobile */}
       <style>{`
-        .faq-layout { grid-template-columns: 1fr 1.8fr; }
-        @media (max-width: 900px) {
-          .faq-layout { grid-template-columns: 1fr; }
-          .faq-layout > *:first-child { position: static; }
+        .faq-layout { grid-template-columns: 1fr; display: grid; }
+        @media (min-width: 901px) {
+          .faq-layout { grid-template-columns: 1fr 1.8fr; }
         }
+        @media (max-width: 900px) { .faq-layout > *:first-child { position: static; } }
       `}</style>
     </section>
   );
